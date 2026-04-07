@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo - Avaliação Inteligente GMB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen py-12">
+  <div class="max-w-lg mx-auto px-4">
+    <div class="bg-white rounded-3xl shadow-xl p-8">
+
+      <div class="text-center mb-8">
+        <span class="bg-green-100 text-green-700 px-4 py-1.5 rounded-full text-sm font-semibold">
+          🔴 DEMONSTRAÇÃO AO VIVO
+        </span>
+        <h1 class="text-3xl font-bold mt-6 text-gray-800">Como funciona nosso link de avaliação?</h1>
+        <p class="text-gray-600 mt-3">Teste clicando nas estrelas</p>
+      </div>
+
+      <div class="text-center mb-10">
+        <p class="text-xl font-semibold text-gray-700">Demonstração - Sua Empresa</p>
+      </div>
+
+      <!-- Estrelas -->
+      <div class="flex justify-center gap-6 text-7xl mb-12" id="estrelas"></div>
+
+      <!-- Nota Baixa -->
+      <div id="area-baixa" class="hidden bg-red-50 border border-red-200 rounded-2xl p-6 mb-8">
+        <p class="text-red-700 font-medium text-center mb-4">Nota 1 a 3 estrelas detectada</p>
+        <p class="text-sm text-gray-600 text-center mb-6">
+          Na versão real, o cliente preenche nome, telefone e descrição.<br>
+          Depois o WhatsApp da empresa abre automaticamente para resolver o problema antes da nota ruim ir para o Google.
+        </p>
+        <button onclick="simularBaixa()" 
+                class="w-full bg-green-600 text-white py-5 rounded-2xl font-semibold flex items-center justify-center gap-3">
+          <i class="fab fa-whatsapp text-2xl"></i>
+          Simular abertura do WhatsApp
+        </button>
+      </div>
+
+      <!-- Nota Alta -->
+      <div id="area-alta" class="hidden text-center bg-green-50 border border-green-200 rounded-2xl p-8">
+        <p class="text-5xl mb-4">🎉 Obrigado pela avaliação!</p>
+        <p class="text-xl font-semibold text-green-700">Na versão real o cliente é direcionado direto para o Google.</p>
+      </div>
+
+      <!-- Botão Google -->
+      <div class="mt-8">
+        <button onclick="alert('Na versão real este botão leva para o link de avaliação do Google da empresa.')"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 rounded-2xl text-lg font-semibold">
+          ⭐ Deixar Avaliação no Google Meu Negócio
+        </button>
+      </div>
+
+      <div class="mt-12 text-center text-xs text-gray-500">
+        Este é um link de demonstração.<br>
+        Cada empresa recebe um link personalizado com sua logo, nome e WhatsApp.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let nota = 0;
+    const container = document.getElementById('estrelas');
+
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement('i');
+      star.className = `fa-star cursor-pointer text-yellow-400 transition-all hover:scale-110`;
+      star.dataset.value = i;
+      star.addEventListener('click', () => {
+        nota = parseInt(star.dataset.value);
+        atualizarEstrelas();
+        mostrarResultado();
+      });
+      container.appendChild(star);
+    }
+
+    function atualizarEstrelas() {
+      const stars = container.querySelectorAll('i');
+      stars.forEach(star => {
+        const valor = parseInt(star.dataset.value);
+        star.classList.toggle('fas', valor <= nota);
+        star.classList.toggle('far', valor > nota);
+      });
+    }
+
+    function mostrarResultado() {
+      document.getElementById('area-baixa').classList.toggle('hidden', nota >= 4);
+      document.getElementById('area-alta').classList.toggle('hidden', nota < 4);
+    }
+
+    function simularBaixa() {
+      alert("✅ Demonstração:\n\nNa versão real o WhatsApp da empresa abre automaticamente com a reclamação já escrita.");
+    }
+  </script>
+</body>
+</html>
